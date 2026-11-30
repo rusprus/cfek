@@ -15,7 +15,7 @@ watch(program, (value) => {
 <template>
   <main v-if="program">
     <header class="page-hero wrap">
-      <p class="muted">Программа</p>
+      <p class="muted">Проект</p>
       <h1>{{ program.title }}</h1>
       <p class="lede">{{ program.lead }}</p>
     </header>
@@ -23,7 +23,7 @@ watch(program, (value) => {
       <div class="wrap split">
         <div class="prose">
           <p v-for="(paragraph, index) in program.paragraphs" :key="index">{{ paragraph }}</p>
-          <RouterLink class="btn" :to="`/donate?goal=${program.slug}`" style="margin-top: 18px">Помочь этой программе</RouterLink>
+          <RouterLink class="btn" :to="`/donate?goal=${program.slug}`" style="margin-top: 18px">Помочь этому проекту</RouterLink>
         </div>
         <div class="figure">
           <img :src="program.image" :alt="program.title" />

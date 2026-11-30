@@ -25,6 +25,7 @@ function submit() {
           <p><a class="phone" :href="fund.phoneHref">{{ fund.phone }}</a></p>
           <p><a class="text-link" :href="`mailto:${fund.email}`">{{ fund.email }}</a></p>
           <p class="lede">{{ fund.address }}</p>
+          <p class="lede">{{ fund.meetings }}</p>
           <p class="lede">Пресса: {{ fund.pressName }}, {{ fund.pressPhone }}, {{ fund.pressEmail }}</p>
           <iframe
             class="map-frame"

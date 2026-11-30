@@ -1,14 +1,23 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { fund, programs } from '../data/site'
+import {
+  loadMixplatForm,
+  loadMixplatSms,
+  loadMixplatSubscribers,
+  mixplatFormId,
+  mixplatSmsId,
+  mixplatSubscribersId,
+  mixplatTargetId,
+} from '../mixplat'
 
 const route = useRoute()
-const goals = [{ slug: 'fund', title: 'Уставные программы фонда' }, ...programs]
+const goals = [{ slug: 'fund', title: 'Уставные проекты фонда' }, ...programs]
 const goal = ref(goals.some((item) => item.slug === route.query.goal) ? route.query.goal : 'fund')
 const goalTitle = computed(() => goals.find((item) => item.slug === goal.value)?.title)
 const purpose = computed(() =>
-  goal.value === 'fund' ? fund.purpose : `Благотворительное пожертвование. Программа: ${goalTitle.value}. НДС не облагается.`,
+  goal.value === 'fund' ? fund.purpose : `Благотворительное пожертвование. Проект: ${goalTitle.value}. НДС не облагается.`,
 )
 
 watch(
@@ -18,21 +27,7 @@ watch(
   },
 )
 
-const amounts = [300, 500, 1000, 3000]
-const amount = ref(500)
-const custom = ref('')
-const monthly = ref(false)
 const copied = ref(false)
-
-function pick(value) {
-  amount.value = value
-  custom.value = ''
-}
-
-function onCustom(event) {
-  custom.value = event.target.value.replace(/[^\d]/g, '')
-  if (custom.value) amount.value = Number(custom.value)
-}
 
 async function copyPurpose() {
   const text = `${purpose.value} ИНН ${fund.inn}, счёт ${fund.account}`
@@ -43,6 +38,12 @@ async function copyPurpose() {
     copied.value = false
   }
 }
+
+onMounted(() => {
+  loadMixplatForm()
+  loadMixplatSms()
+  loadMixplatSubscribers()
+})
 </script>
 
 <template>
@@ -50,39 +51,53 @@ async function copyPurpose() {
     <header class="page-hero wrap">
       <h1>Помочь фонду деньгами.</h1>
       <p class="lede">
-        Разовый перевод или регулярная поддержка. Деньги поступают на расчётный счёт фонда.
-        Этот экран показывает реквизиты и сумму, карту здесь не списывают.
+        Разовый перевод или ежемесячная поддержка. Карта и СБП списываются через Mixplat.
+        SMS и банковский перевод — рядом. Пожертвование через Ozon подключаем для компаний и покупателей по письму.
       </p>
     </header>
     <section class="section">
       <div class="wrap split">
+        <div class="paper">
+          <h2>Онлайн-пожертвование</h2>
+          <div
+            :id="mixplatFormId"
+            class="mixplat-slot"
+            data-type="mixplat-form"
+            :data-tid="mixplatTargetId"
+            data-d7wl-dispatched="true"
+          ></div>
+          <h2>SMS</h2>
+          <div
+            :id="mixplatSmsId"
+            class="mixplat-slot"
+            data-type="mixplat-info-block"
+            data-d7wl-dispatched="true"
+          ></div>
+          <h2>Договоры оферты операторов</h2>
+          <p>МТС и другие операторы связи. Ссылки на оферты открываются в блоке ниже.</p>
+          <div
+            :id="mixplatSubscribersId"
+            class="mixplat-slot"
+            data-type="mixplat-info-block"
+            data-d7wl-dispatched="true"
+          ></div>
+          <p>
+            <RouterLink class="text-link" to="/legal">Публичная оферта о заключении договора пожертвования</RouterLink>
+          </p>
+          <p>
+            <a class="text-link" href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">
+              Политика в отношении обработки персональных данных
+            </a>
+          </p>
+        </div>
         <form class="paper" @submit.prevent>
+          <h2>Перевод по реквизитам</h2>
           <label class="field">
             <span>Цель сбора</span>
             <select v-model="goal">
               <option v-for="item in goals" :key="item.slug" :value="item.slug">{{ item.title }}</option>
             </select>
           </label>
-          <div class="toggle">
-            <button type="button" :class="{ on: !monthly }" @click="monthly = false">Один раз</button>
-            <button type="button" :class="{ on: monthly }" @click="monthly = true">Каждый месяц</button>
-          </div>
-          <div class="amounts">
-            <button
-              v-for="value in amounts"
-              :key="value"
-              type="button"
-              :class="{ on: amount === value && !custom }"
-              @click="pick(value)"
-            >
-              {{ value }} ₽
-            </button>
-            <input :value="custom" inputmode="numeric" placeholder="Другая сумма" @input="onCustom" />
-          </div>
-          <p>
-            <b>{{ amount || 0 }} ₽</b>
-            {{ monthly ? 'в месяц на уставные программы фонда' : 'разовым пожертвованием' }}
-          </p>
           <div class="requisites">
             <div><span>Получатель</span><b>{{ fund.legalName }}</b></div>
             <div><span>ИНН</span><b>{{ fund.inn }}</b></div>
@@ -96,18 +111,15 @@ async function copyPurpose() {
             <button class="btn" type="button" @click="copyPurpose">
               {{ copied ? 'Реквизиты скопированы' : 'Скопировать реквизиты' }}
             </button>
-            <a class="btn ghost" href="https://cfek.ru/howtohelp/" target="_blank" rel="noreferrer">Онлайн-форма фонда</a>
           </div>
-        </form>
-        <div class="prose">
-          <h2>Как проходит платёж</h2>
-          <p>Карта, СБП и виджет donation.ru уже подключены на действующем сайте и списывают деньги в пользу фонда.</p>
-          <p>В этом Vue-макете нет платёжного ключа, поэтому кнопка не проводит оплату. Для настоящего перевода откройте онлайн-форму или отправьте перевод по реквизитам.</p>
-          <p>Счёт открыт {{ fund.accountOpened }}.</p>
+          <p class="note">Счёт открыт {{ fund.accountOpened }}.</p>
+          <h2 style="margin-top: 28px">Ozon</h2>
           <p>
-            <RouterLink class="text-link" to="/reports">Смотреть отчёты</RouterLink>
+            Сервис доната Ozon подключается для продавцов и покупателей площадки.
+            Напишите, если хотите направить пожертвование оттуда:
+            <a :href="`mailto:${fund.email}`">{{ fund.email }}</a>.
           </p>
-        </div>
+        </form>
       </div>
     </section>
   </main>

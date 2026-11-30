@@ -6,7 +6,7 @@ import { projects } from '../data/site'
   <main>
     <header class="page-hero wrap">
       <h1>Что делает фонд</h1>
-      <p class="lede">Шесть направлений, которые уже опубликованы на cfek.ru: от флешмобов до помощи в больнице.</p>
+      <p class="lede">Флешмобы, аптека, регистр и другие форматы, которыми фонд уже помогает.</p>
     </header>
     <section class="section">
       <div class="wrap card-grid">

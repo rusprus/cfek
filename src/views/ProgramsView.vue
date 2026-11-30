@@ -5,8 +5,8 @@ import { programs } from '../data/site'
 <template>
   <main>
     <header class="page-hero wrap">
-      <h1>Наши программы</h1>
-      <p class="lede">Пять направлений фонда. В каждой карточке можно выбрать именно эту цель пожертвования.</p>
+      <h1>Наши проекты</h1>
+      <p class="lede">Пять направлений фонда. В каждом можно выбрать именно эту цель пожертвования.</p>
     </header>
     <section class="section">
       <div class="wrap" style="display: grid; gap: 28px">
@@ -17,7 +17,7 @@ import { programs } from '../data/site'
           <div class="prose">
             <h2>{{ item.title }}</h2>
             <p v-for="(paragraph, index) in item.paragraphs" :key="index">{{ paragraph }}</p>
-            <RouterLink class="btn" :to="`/donate?goal=${item.slug}`" style="margin-top: 18px">Помочь этой программе</RouterLink>
+            <RouterLink class="btn" :to="`/donate?goal=${item.slug}`" style="margin-top: 18px">Помочь этому проекту</RouterLink>
           </div>
         </article>
       </div>

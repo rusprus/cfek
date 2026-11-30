@@ -3,9 +3,9 @@ import { fund } from '../data/site'
 
 const links = [
   { to: '/about', label: 'О фонде' },
-  { to: '/programs', label: 'Программы' },
+  { to: '/programs', label: 'Проекты' },
   { to: '/wards', label: 'Подопечные' },
-  { to: '/organizations', label: 'Организациям' },
+  { to: '/organizations', label: 'Партнёрам' },
   { to: '/volunteers', label: 'Донорам и волонтёрам' },
   { to: '/events', label: 'События' },
   { to: '/reports', label: 'Отчёты' },
@@ -33,7 +33,9 @@ const links = [
         </p>
         <p class="fine">
           <a :href="fund.vk" target="_blank" rel="noreferrer">ВКонтакте</a><br />
-          <a :href="fund.telegram" target="_blank" rel="noreferrer">Telegram</a>
+          <a :href="fund.telegram" target="_blank" rel="noreferrer">Telegram</a><br />
+          <RouterLink to="/legal">Оферта о пожертвовании</RouterLink><br />
+          <a href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">Персональные данные</a>
         </p>
       </div>
       <p class="fine">© {{ new Date().getFullYear() }} БФ «Энергия Доброты». 12+</p>

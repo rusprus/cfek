@@ -22,8 +22,8 @@ const visible = computed(() => {
     <header class="page-hero wrap">
       <h1>Подопечные</h1>
       <p class="lede">
-        Девять детей из раздела «Подопечные» на cfek.ru. На тех страницах есть имя и фотография.
-        Диагнозы и суммы отдельных сборов фонд там не публикует, поэтому прогресс сбора здесь не рисуется.
+        Дети, которых фонд уже сопровождает. На карточке — имя и фотография.
+        Отдельный диагноз и сумму сбора фонд не публикует: пожертвование идёт на проект целиком.
       </p>
     </header>
     <section class="section">
@@ -34,15 +34,15 @@ const visible = computed(() => {
           </button>
         </div>
         <p v-if="!visible.length" class="lede">
-          Таких карточек на сайте фонда нет. Помощь можно направить на программу целиком.
+          Таких карточек нет. Помощь можно направить на проект целиком.
         </p>
         <div v-else class="card-grid" style="margin-top: 18px">
           <article v-for="item in visible" :key="item.slug" class="card">
             <img :src="item.image" :alt="item.name" />
             <div class="card-body">
               <h3>{{ item.name }}</h3>
-              <p>Ребёнок, подопечный фонда. Долгосрочная помощь программам, а не отдельный сбор с указанной суммой.</p>
-              <a class="text-link" :href="item.source" target="_blank" rel="noreferrer">Страница на cfek.ru</a>
+              <p>Подопечный фонда. Пожертвование идёт на проект, а не в отдельный сбор с указанной суммой.</p>
+              <a class="text-link" :href="item.source" target="_blank" rel="noreferrer">История подопечного</a>
               <RouterLink class="btn" to="/donate?goal=oncology" style="margin-top: 14px">Помочь</RouterLink>
             </div>
           </article>

@@ -18,6 +18,8 @@ export const fund = {
   vk: 'https://vk.com/cfekru',
   vkGroup: 212065019,
   telegram: 'https://t.me/EnergyKindness',
+  vkWrite: 'https://vk.com/im?sel=-212065019',
+  meetings: 'Помещение для встреч у метро Чкаловская. Приходите по записи.',
   inn: '7814805381',
   account: '40701810955000000747',
   accountOpened: '07.04.2022',
@@ -174,8 +176,8 @@ export const documents = [
   { title: 'Устав фонда', href: 'http://cfek.ru/wp-content/uploads/2023/11/1_merged-1.pdf' },
   { title: 'Свидетельство о регистрации НКО', href: 'http://cfek.ru/wp-content/uploads/2023/11/registrazia.pdf' },
   { title: 'Свидетельство о постановке на учёт в налоговой', href: 'http://cfek.ru/wp-content/uploads/2023/11/nalogovay.pdf' },
-  { title: 'Публичная оферта о договоре пожертвования', href: 'http://cfek.ru/legal/' },
-  { title: 'Политика обработки персональных данных', href: 'https://cfek.ru/privacy-policy/' },
+  { title: 'Публичная оферта о заключении договора пожертвования', to: '/legal' },
+  { title: 'Политика в отношении обработки персональных данных', href: 'https://cfek.ru/privacy-policy/' },
 ]
 
 export const reports = [
@@ -322,6 +324,15 @@ export const events = [
     text: 'Фотоотчёт опубликован в архиве действующего сайта.',
     href: 'https://cfek.ru/2019/03/28/fleshmob-teatr/',
     image: media('chest.jpg'),
+  },
+]
+
+export const voices = [
+  {
+    text: 'Мне не нравится, когда люди умирают от равнодушия окружающих.',
+    name: 'Виктор Андронов',
+    role: 'директор фонда, из интервью студенческому медиацентру',
+    href: 'https://vk.com/wall-212065019_7852',
   },
 ]
 

@@ -1,21 +1,52 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { asset, events, fund, news, programs, stats, wards } from '../data/site'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { asset, events, fund, news, press, programs, stats, voices, wards } from '../data/site'
 import { loadVkPosts, newsDate, newsImage } from '../vk'
 
 const story = ref(0)
 const vkPosts = ref([])
+const vkHost = ref(null)
+const vkWidth = ref(0)
+const vkHeight = 420
 let timer
+let vkObserver
+
+const vkWidgetSrc = computed(() => {
+  if (!vkWidth.value) return ''
+  const params = new URLSearchParams({
+    gid: String(fund.vkGroup),
+    mode: '4',
+    wide: '1',
+    width: String(vkWidth.value),
+    height: String(vkHeight),
+  })
+  return `https://vk.com/widget_community.php?${params}`
+})
+
+function syncVkWidth() {
+  const width = vkHost.value?.clientWidth
+  if (!width) return
+  const next = Math.max(220, Math.round(width))
+  if (next !== vkWidth.value) vkWidth.value = next
+}
 
 const slides = [asset('media/hero.jpg'), asset('media/flash.jpg'), asset('media/pharmacy.jpg'), asset('media/help.jpg')]
 
 onMounted(async () => {
   vkPosts.value = await loadVkPosts()
+  syncVkWidth()
+  if (typeof ResizeObserver !== 'undefined' && vkHost.value) {
+    vkObserver = new ResizeObserver(syncVkWidth)
+    vkObserver.observe(vkHost.value)
+  }
   timer = setInterval(() => {
     story.value = (story.value + 1) % wards.length
   }, 7000)
 })
-onBeforeUnmount(() => clearInterval(timer))
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  vkObserver?.disconnect()
+})
 
 function showStory(index) {
   story.value = index
@@ -45,7 +76,7 @@ function showStory(index) {
     <section class="section">
       <div class="wrap">
         <h2>Цифры доверия</h2>
-        <p class="lede">Показатели из раздела «О нас» на cfek.ru.</p>
+        <p class="lede">Столько людей и организаций фонд сопровождает за годы работы.</p>
         <div class="stats">
           <article v-for="item in stats" :key="item.label" class="stat">
             <b>{{ item.value }}</b>
@@ -59,7 +90,7 @@ function showStory(index) {
       <div class="wrap">
         <div class="section-head">
           <h2>Направления работы</h2>
-          <RouterLink class="text-link" to="/programs">Все программы</RouterLink>
+          <RouterLink class="text-link" to="/programs">Все проекты</RouterLink>
         </div>
         <div class="dir-grid">
           <RouterLink v-for="item in programs" :key="item.slug" class="dir-card" :to="`/programs/${item.slug}`">
@@ -82,8 +113,7 @@ function showStory(index) {
             <p class="muted">Подопечный фонда</p>
             <h3>{{ wards[story].name }}</h3>
             <p>
-              Карточка опубликована на cfek.ru. Отдельного текста о диагнозе и сумме сбора на той странице нет,
-              поэтому здесь только имя и фотография.
+              Подопечный фонда. Отдельного сбора с суммой нет: помощь идёт на проект для детей в онкоклиниках.
             </p>
             <RouterLink class="btn" :to="`/donate?goal=oncology`">Помочь</RouterLink>
           </div>
@@ -97,6 +127,27 @@ function showStory(index) {
             :aria-label="item.name"
             @click="showStory(index)"
           ></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Отзывы и цитаты</h2>
+          <RouterLink class="text-link" to="/press">СМИ о нас</RouterLink>
+        </div>
+        <div class="quotes">
+          <blockquote v-for="item in voices" :key="item.href" class="quote">
+            <q>{{ item.text }}</q>
+            <p><b>{{ item.name }}</b>, {{ item.role }}</p>
+            <a class="text-link" :href="item.href" target="_blank" rel="noreferrer">Запись интервью</a>
+          </blockquote>
+          <div class="press-mini">
+            <a v-for="item in press.slice(0, 4)" :key="item.href" :href="item.href" target="_blank" rel="noreferrer">
+              {{ item.title }}
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -141,11 +192,14 @@ function showStory(index) {
         <div>
           <h2>ВКонтакте</h2>
           <p class="lede">Анонсы акций совпадают с лентой сообщества, а не с отдельной редакцией сайта.</p>
-          <iframe
-            class="vk-frame"
-            title="Записи сообщества Энергия Доброты"
-            :src="`https://vk.com/widget_community.php?gid=${fund.vkGroup}&mode=4`"
-          ></iframe>
+          <div ref="vkHost" class="vk-host">
+            <iframe
+              v-if="vkWidgetSrc"
+              class="vk-frame"
+              title="Записи сообщества Энергия Доброты"
+              :src="vkWidgetSrc"
+            ></iframe>
+          </div>
           <p style="margin-top: 12px">
             <a class="text-link" :href="fund.vk" target="_blank" rel="noreferrer">Открыть vk.com/cfekru</a>
           </p>

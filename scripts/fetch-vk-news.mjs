@@ -87,6 +87,8 @@ async function postsFrom(html) {
     if (!link || !body) continue
     const text = plain(body[1])
     if (!text) continue
+    const heading = text.split('\n').map((item) => item.trim()).find(Boolean) || ''
+    if (/квартир[аы]\s+доброт/i.test(heading)) continue
     const path = link[1].startsWith('http') ? link[1] : `https://vk.com${link[1]}`
     const id = (path.match(/_(\d+)/) || [])[1] || path
     const image = await saveImage(id, imageFrom(chunk))

@@ -4,7 +4,7 @@ import { openMenu } from '../menu'
 
 const links = [
   { to: '/about', label: 'О фонде' },
-  { to: '/programs', label: 'Программы' },
+  { to: '/programs', label: 'Проекты' },
   { to: '/wards', label: 'Подопечные' },
   { to: '/events', label: 'События' },
   { to: '/contacts', label: 'Контакты' },
@@ -27,7 +27,7 @@ const links = [
       <a :href="fund.vk" target="_blank" rel="noreferrer" aria-label="ВКонтакте">VK</a>
       <a :href="fund.telegram" target="_blank" rel="noreferrer" aria-label="Telegram">TG</a>
     </div>
-    <RouterLink class="btn donate-btn" to="/donate">Поддержать фонд</RouterLink>
+    <RouterLink class="btn donate-btn" to="/donate">Пожертвовать</RouterLink>
     <button class="menu-btn" type="button" aria-label="Меню" @click="openMenu"><span></span></button>
   </header>
 </template>

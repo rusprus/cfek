@@ -6,7 +6,7 @@ import { fund } from '../data/site'
   <main>
     <header class="page-hero wrap">
       <h1>Что сделать, чтобы получить помощь.</h1>
-      <p class="lede">Так алгоритм описан на странице «Нужна помощь» действующего сайта.</p>
+      <p class="lede">Коротко: что прислать, чтобы фонд рассмотрел просьбу.</p>
     </header>
     <section class="section">
       <div class="wrap prose paper">

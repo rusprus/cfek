@@ -16,7 +16,7 @@ function register(event) {
   <main>
     <header class="page-hero wrap">
       <h1>События</h1>
-      <p class="lede">Повторяющиеся акции фонда и фотоотчёты, которые уже опубликованы в архиве cfek.ru.</p>
+      <p class="lede">Акции, на которые можно прийти, и фотоотчёты прошлых встреч.</p>
     </header>
     <section class="section">
       <div class="wrap">

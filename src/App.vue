@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import AppMenu from './components/AppMenu.vue'
+import SiteAsk from './components/SiteAsk.vue'
 import { ui } from './menu'
 
 const route = useRoute()
@@ -31,6 +32,7 @@ function acceptCookies() {
   <RouterView />
   <AppFooter />
   <AppMenu />
+  <SiteAsk />
   <div v-if="cookieOn" class="cookie">
     <p>Сайт использует файлы cookie, чтобы страницы открывались стабильнее.</p>
     <button class="btn" type="button" @click="acceptCookies">Хорошо</button>

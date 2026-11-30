@@ -15,9 +15,8 @@ onMounted(async () => {
     <header class="page-hero wrap">
       <h1>Новости</h1>
       <p class="lede">
-        Записи подгружаются со стены
+        Свежие записи сообщества
         <a class="text-link" :href="fund.vk" target="_blank" rel="noreferrer">vk.com/cfekru</a>.
-        Сайт забирает их заново каждые шесть часов.
       </p>
     </header>
     <section class="section">
