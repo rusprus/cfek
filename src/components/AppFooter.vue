@@ -1,5 +1,5 @@
 <script setup>
-import { fund } from '../data/site'
+import { asset, fund } from '../data/site'
 
 const links = [
   { to: '/about', label: 'О фонде' },
@@ -15,31 +15,27 @@ const links = [
 
 <template>
   <footer class="footer">
-    <div class="wrap">
-      <div class="footer-row">
-        <strong>{{ fund.legalName }}</strong>
-        <nav>
-          <RouterLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
-        </nav>
+    <svg class="wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 0 480 0 720 40 S 1200 100 1440 30 V90 H0Z" fill="#12286b"/></svg>
+    <div class="wrap foot">
+      <div>
+        <img class="logo-w" :src="asset('media/logo-w.png')" alt="Энергия Доброты" />
+        <p>{{ fund.legalName }}. Быстро и вовремя помогаем людям в сложной жизненной ситуации.</p>
       </div>
-      <div class="footer-row" style="margin-top: 18px">
-        <p class="fine">
-          {{ fund.address }}<br />
-          <a :href="fund.phoneHref">{{ fund.phone }}</a> · <a :href="`mailto:${fund.email}`">{{ fund.email }}</a>
-        </p>
-        <p class="fine">
-          ИНН {{ fund.inn }} · счёт {{ fund.account }}<br />
-          {{ fund.bank }}, БИК {{ fund.bik }}
-        </p>
-        <p class="fine">
-          <a :href="fund.vk" target="_blank" rel="noreferrer">ВКонтакте</a><br />
-          <a :href="fund.telegram" target="_blank" rel="noreferrer">Telegram</a><br />
-          <RouterLink to="/legal">Оферта о пожертвовании</RouterLink><br />
-          <a href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">Персональные данные</a>
-        </p>
+      <div>
+        <h4>Разделы</h4>
+        <RouterLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
       </div>
-      <p class="fine">© {{ new Date().getFullYear() }} БФ «Энергия Доброты». 12+</p>
+      <div>
+        <h4>Контакты</h4>
+        <a :href="fund.phoneHref">{{ fund.phone }}</a>
+        <a :href="`mailto:${fund.email}`">{{ fund.email }}</a>
+        <a :href="fund.vk" target="_blank" rel="noreferrer">ВКонтакте</a>
+        <a :href="fund.telegram" target="_blank" rel="noreferrer">Telegram</a>
+        <RouterLink to="/legal">Оферта о пожертвовании</RouterLink>
+        <a href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">Персональные данные</a>
+        <p class="fine">{{ fund.address }}<br />ИНН {{ fund.inn }} · счёт {{ fund.account }}<br />{{ fund.bank }}, БИК {{ fund.bik }}</p>
+      </div>
     </div>
-    <div class="credit">Санкт-Петербург · {{ fund.hours }}</div>
+    <div class="wrap fine">© {{ new Date().getFullYear() }} БФ «Энергия Доброты». 12+</div>
   </footer>
 </template>

@@ -14,11 +14,7 @@ const links = [
 <template>
   <header class="site-header">
     <RouterLink class="brand-lockup" to="/">
-      <img :src="asset('media/logo.png')" alt="Энергия Доброты" />
-      <span>
-        <b>Энергия Доброты</b>
-        <small>благотворительный фонд</small>
-      </span>
+      <img :src="asset('media/logo-t.png')" alt="Энергия Доброты — благотворительный фонд" />
     </RouterLink>
     <nav class="main-nav" aria-label="Разделы">
       <RouterLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>

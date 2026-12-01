@@ -30,8 +30,6 @@ function syncVkWidth() {
   if (next !== vkWidth.value) vkWidth.value = next
 }
 
-const slides = [asset('media/hero.jpg'), asset('media/flash.jpg'), asset('media/pharmacy.jpg'), asset('media/help.jpg')]
-
 onMounted(async () => {
   vkPosts.value = await loadVkPosts()
   syncVkWidth()
@@ -55,28 +53,23 @@ function showStory(index) {
 
 <template>
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="hero-kicker">Благотворительный фонд · Санкт-Петербург</p>
-        <h1>Энергия Доброты: больше 13 лет меняем жизни к лучшему</h1>
-        <p>
-          Поддерживаем детей с онкологическими заболеваниями, развиваем донорство костного мозга
-          и помогаем людям в трудной жизненной ситуации.
-        </p>
-        <div class="hero-actions">
-          <RouterLink class="btn" to="/donate">Помочь сейчас</RouterLink>
-          <RouterLink class="btn ghost" to="/about">Узнать больше</RouterLink>
-        </div>
-      </div>
-      <div class="hero-film" aria-hidden="true">
-        <img v-for="(src, index) in slides" :key="src" :src="src" alt="" :style="{ animationDelay: `${index * 6}s` }" />
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="hero" style="padding-bottom: 0">
       <div class="wrap">
-        <h2>Цифры доверия</h2>
-        <p class="lede">Столько людей и организаций фонд сопровождает за годы работы.</p>
+        <div class="hero-card">
+          <img :src="asset('media/hero-bear.jpg')" alt="Плюшевый мишка обнимает синее вязаное сердце" />
+          <div class="hero-copy">
+            <p class="kicker">больше 13 лет рядом</p>
+            <h1><span>Доброта</span> делает мир теплее</h1>
+            <p>
+              Поддерживаем детей с онкологическими заболеваниями, развиваем донорство костного мозга
+              и помогаем людям в трудной жизненной ситуации.
+            </p>
+            <div class="hero-actions">
+              <RouterLink class="btn" to="/donate">♥ Помочь сейчас</RouterLink>
+              <RouterLink class="btn ghost" to="/about">Узнать больше</RouterLink>
+            </div>
+          </div>
+        </div>
         <div class="stats">
           <article v-for="item in stats" :key="item.label" class="stat">
             <b>{{ item.value }}</b>
@@ -86,50 +79,53 @@ function showStory(index) {
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
+    <section class="section">
       <div class="wrap">
-        <div class="section-head">
+        <div class="center">
+          <p class="kicker">чем мы помогаем</p>
           <h2>Направления работы</h2>
-          <RouterLink class="text-link" to="/programs">Все проекты</RouterLink>
+          <p class="lede">Каждое направление — это живые люди, которым помощь нужна именно сейчас.</p>
         </div>
         <div class="dir-grid">
           <RouterLink v-for="item in programs" :key="item.slug" class="dir-card" :to="`/programs/${item.slug}`">
             <h3>{{ item.title }}</h3>
             <p>{{ item.lead }}</p>
+            <span class="more">подробнее →</span>
           </RouterLink>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Истории</h2>
-          <RouterLink class="text-link" to="/wards">Все подопечные</RouterLink>
-        </div>
-        <article class="story">
+    <svg class="wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 0 480 0 720 40 S 1200 100 1440 30 V90 H0Z" fill="#1f45a8"/></svg>
+    <section class="deep">
+      <div class="wrap split story">
+        <div class="blob-photo">
           <img :src="wards[story].image" :alt="wards[story].name" />
-          <div>
-            <p class="muted">Подопечный фонда</p>
-            <h3>{{ wards[story].name }}</h3>
-            <p>
-              Подопечный фонда. Отдельного сбора с суммой нет: помощь идёт на проект для детей в онкоклиниках.
-            </p>
-            <RouterLink class="btn" :to="`/donate?goal=oncology`">Помочь</RouterLink>
+        </div>
+        <div>
+          <p class="story-meta">история, которую можно продолжить</p>
+          <h3>{{ wards[story].name }}</h3>
+          <p>Подопечный фонда. Отдельного сбора с суммой нет: помощь идёт на проект для детей в онкоклиниках.</p>
+          <div class="hero-actions">
+            <RouterLink class="btn warm" to="/donate?goal=oncology">Помочь</RouterLink>
+            <RouterLink class="btn ghost" to="/wards">Все подопечные</RouterLink>
           </div>
-        </article>
-        <div class="story-dots">
-          <button
-            v-for="(item, index) in wards"
-            :key="item.slug"
-            type="button"
-            :class="{ on: index === story }"
-            :aria-label="item.name"
-            @click="showStory(index)"
-          ></button>
+          <div class="story-dots">
+            <button
+              v-for="(item, index) in wards"
+              :key="item.slug"
+              type="button"
+              :class="{ on: index === story }"
+              :aria-label="item.name"
+              @click="showStory(index)"
+            >
+              <img :src="item.image" :alt="item.name" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
+    <svg class="wave-bot" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V40 C 1200 100 960 90 720 50 S 240 0 0 60Z" fill="#142d78"/></svg>
 
     <section class="section" style="padding-top: 0">
       <div class="wrap">
@@ -154,8 +150,11 @@ function showStory(index) {
 
     <section class="section" style="padding-top: 0">
       <div class="wrap">
-        <h2>Новости</h2>
-        <div class="news-cards" style="margin-top: 16px">
+        <div class="center">
+          <p class="kicker">свежие новости</p>
+          <h2>Добрые дела</h2>
+        </div>
+        <div class="news-cards polas">
           <component
             :is="item.url ? 'a' : 'RouterLink'"
             v-for="item in (vkPosts.length ? vkPosts : news).slice(0, 5)"
@@ -175,9 +174,18 @@ function showStory(index) {
             </div>
           </component>
         </div>
-        <p class="news-more">
+        <p class="news-more center">
           <RouterLink class="text-link" to="/news">Все новости</RouterLink>
         </p>
+        <div class="cta">
+          <div>
+            <p class="kicker">пожертвование</p>
+            <h2>Станьте частью тепла</h2>
+            <p class="lede">Разовый перевод или ежемесячная поддержка приходят на счёт фонда через Mixplat.</p>
+            <RouterLink class="btn" to="/donate">Пожертвовать</RouterLink>
+          </div>
+          <img :src="asset('media/bear-cut.webp')" alt="" />
+        </div>
       </div>
       <div class="wrap news-grid" style="margin-top: 36px">
         <div>
