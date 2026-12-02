@@ -37,14 +37,12 @@ function register(event) {
         <h2>Фотоотчёты</h2>
         <div class="card-grid" style="margin-top: 18px">
           <article v-for="event in events.filter((item) => !item.upcoming)" :key="event.id" class="card">
-            <a :href="event.href" target="_blank" rel="noreferrer">
-              <img :src="event.image" :alt="event.title" />
-              <div class="card-body">
-                <p class="muted">{{ event.when }}</p>
-                <h3>{{ event.title }}</h3>
-                <p>{{ event.text }}</p>
-              </div>
-            </a>
+            <img :src="event.image" :alt="event.title" />
+            <div class="card-body">
+              <p class="muted">{{ event.when }}</p>
+              <h3>{{ event.title }}</h3>
+              <p>{{ event.text }}</p>
+            </div>
           </article>
         </div>
       </div>

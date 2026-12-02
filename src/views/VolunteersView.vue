@@ -38,7 +38,7 @@ function submit() {
             <a class="btn" href="https://rdkm.ru/donation-application" target="_blank" rel="noreferrer">Форма записи в регистр</a>
           </p>
           <p style="margin-top: 12px">
-            <RouterLink class="text-link" to="/programs/blood">Проект донорства крови</RouterLink>
+            <RouterLink class="text-link" to="/programs/angels">Спящие ангелы добра</RouterLink>
           </p>
         </div>
         <form class="paper" @submit.prevent="submit">

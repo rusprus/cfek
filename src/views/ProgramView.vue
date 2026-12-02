@@ -25,7 +25,7 @@ watch(program, (value) => {
           <p v-for="(paragraph, index) in program.paragraphs" :key="index">{{ paragraph }}</p>
           <RouterLink class="btn" :to="`/donate?goal=${program.slug}`" style="margin-top: 18px">Помочь этому проекту</RouterLink>
         </div>
-        <div class="figure">
+        <div v-if="program.image" class="figure">
           <img :src="program.image" :alt="program.title" />
         </div>
       </div>

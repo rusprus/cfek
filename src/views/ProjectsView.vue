@@ -6,13 +6,13 @@ import { projects } from '../data/site'
   <main>
     <header class="page-hero wrap">
       <h1>Что делает фонд</h1>
-      <p class="lede">Флешмобы, аптека, регистр и другие форматы, которыми фонд уже помогает.</p>
+      <p class="lede">Семь проектов фонда — от жилья на время лечения до мастер-классов в клинике.</p>
     </header>
     <section class="section">
       <div class="wrap card-grid">
         <article v-for="project in projects" :key="project.slug" class="card">
           <RouterLink :to="`/projects/${project.slug}`">
-            <img :src="project.image" :alt="project.title" />
+            <img v-if="project.image" :src="project.image" :alt="project.title" />
             <div class="card-body">
               <h3>{{ project.title }}</h3>
               <p>{{ project.lead }}</p>

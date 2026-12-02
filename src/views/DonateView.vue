@@ -85,9 +85,9 @@ onMounted(() => {
             <RouterLink class="text-link" to="/legal">Публичная оферта о заключении договора пожертвования</RouterLink>
           </p>
           <p>
-            <a class="text-link" href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">
+            <RouterLink class="text-link" to="/privacy">
               Политика в отношении обработки персональных данных
-            </a>
+            </RouterLink>
           </p>
         </div>
         <form class="paper" @submit.prevent>

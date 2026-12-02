@@ -1,16 +1,6 @@
 <script setup>
 import { asset, fund } from '../data/site'
-
-const links = [
-  { to: '/about', label: 'О фонде' },
-  { to: '/programs', label: 'Проекты' },
-  { to: '/wards', label: 'Подопечные' },
-  { to: '/organizations', label: 'Партнёрам' },
-  { to: '/volunteers', label: 'Донорам и волонтёрам' },
-  { to: '/events', label: 'События' },
-  { to: '/reports', label: 'Отчёты' },
-  { to: '/contacts', label: 'Контакты' },
-]
+import { menu } from '../data/nav'
 </script>
 
 <template>
@@ -23,7 +13,7 @@ const links = [
       </div>
       <div>
         <h4>Разделы</h4>
-        <RouterLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
+        <RouterLink v-for="item in menu" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
       </div>
       <div>
         <h4>Контакты</h4>
@@ -32,7 +22,7 @@ const links = [
         <a :href="fund.vk" target="_blank" rel="noreferrer">ВКонтакте</a>
         <a :href="fund.telegram" target="_blank" rel="noreferrer">Telegram</a>
         <RouterLink to="/legal">Оферта о пожертвовании</RouterLink>
-        <a href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">Персональные данные</a>
+        <RouterLink to="/privacy">Персональные данные</RouterLink>
         <p class="fine">{{ fund.address }}<br />ИНН {{ fund.inn }} · счёт {{ fund.account }}<br />{{ fund.bank }}, БИК {{ fund.bik }}</p>
       </div>
     </div>

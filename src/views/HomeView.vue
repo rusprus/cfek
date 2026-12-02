@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { asset, events, fund, news, press, programs, stats, voices, wards } from '../data/site'
+import { loadMixplatStat, mixplatStatId } from '../mixplat'
 import { loadVkPosts, newsDate, newsImage } from '../vk'
 
 const story = ref(0)
@@ -31,6 +32,7 @@ function syncVkWidth() {
 }
 
 onMounted(async () => {
+  loadMixplatStat()
   vkPosts.value = await loadVkPosts()
   syncVkWidth()
   if (typeof ResizeObserver !== 'undefined' && vkHost.value) {
@@ -56,7 +58,7 @@ function showStory(index) {
     <section class="hero" style="padding-bottom: 0">
       <div class="wrap">
         <div class="hero-card">
-          <img :src="asset('media/hero-bear.jpg')" alt="Плюшевый мишка обнимает синее вязаное сердце" />
+          <img :src="asset('media/hero-children.jpg')" alt="Дети с шариками фонда «Энергия Доброты»" />
           <div class="hero-copy">
             <p class="kicker">больше 13 лет рядом</p>
             <h1><span>Доброта</span> делает мир теплее</h1>
@@ -83,8 +85,8 @@ function showStory(index) {
       <div class="wrap">
         <div class="center">
           <p class="kicker">чем мы помогаем</p>
-          <h2>Направления работы</h2>
-          <p class="lede">Каждое направление — это живые люди, которым помощь нужна именно сейчас.</p>
+          <h2>Проекты</h2>
+          <p class="lede">Семь проектов фонда. В каждом можно прочитать, как устроена помощь.</p>
         </div>
         <div class="dir-grid">
           <RouterLink v-for="item in programs" :key="item.slug" class="dir-card" :to="`/programs/${item.slug}`">
@@ -105,9 +107,10 @@ function showStory(index) {
         <div>
           <p class="story-meta">история, которую можно продолжить</p>
           <h3>{{ wards[story].name }}</h3>
-          <p>Подопечный фонда. Отдельного сбора с суммой нет: помощь идёт на проект для детей в онкоклиниках.</p>
+          <p>{{ wards[story].lead || 'Подопечный фонда. Отдельного текста истории на карточке нет.' }}</p>
+          <p><RouterLink class="text-link" :to="`/wards/${wards[story].slug}`">Открыть карточку</RouterLink></p>
           <div class="hero-actions">
-            <RouterLink class="btn warm" to="/donate?goal=oncology">Помочь</RouterLink>
+            <RouterLink class="btn warm" to="/donate">Помочь</RouterLink>
             <RouterLink class="btn ghost" to="/wards">Все подопечные</RouterLink>
           </div>
           <div class="story-dots">
@@ -131,7 +134,7 @@ function showStory(index) {
       <div class="wrap">
         <div class="section-head">
           <h2>Отзывы и цитаты</h2>
-          <RouterLink class="text-link" to="/press">СМИ о нас</RouterLink>
+          <RouterLink class="text-link" to="/press">СМИ</RouterLink>
         </div>
         <div class="quotes">
           <blockquote v-for="item in voices" :key="item.href" class="quote">
@@ -184,7 +187,6 @@ function showStory(index) {
             <p class="lede">Разовый перевод или ежемесячная поддержка приходят на счёт фонда через Mixplat.</p>
             <RouterLink class="btn" to="/donate">Пожертвовать</RouterLink>
           </div>
-          <img :src="asset('media/bear-cut.webp')" alt="" />
         </div>
       </div>
       <div class="wrap news-grid" style="margin-top: 36px">
@@ -212,6 +214,17 @@ function showStory(index) {
             <a class="text-link" :href="fund.vk" target="_blank" rel="noreferrer">Открыть vk.com/cfekru</a>
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="section thanks-section">
+      <div class="wrap thanks-block">
+        <div class="center">
+          <p class="kicker">онлайн</p>
+          <h2>Мы благодарим</h2>
+          <p class="lede">Список обновляется сразу после платежа. Имена и почта показаны так, как их отдаёт платёжный сервис.</p>
+        </div>
+        <div :id="mixplatStatId" class="mixplat-slot thanks" data-type="mixplat-stat" data-d7wl-dispatched="true"></div>
       </div>
     </section>
   </main>

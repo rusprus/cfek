@@ -22,7 +22,7 @@ watch(article, (value) => {
         <div class="prose">
           <p v-for="(paragraph, index) in article.paragraphs" :key="index">{{ paragraph }}</p>
           <p>
-            <a class="text-link" :href="article.source" target="_blank" rel="noreferrer">Источник</a>
+            <a class="text-link" :href="article.source" target="_blank" rel="noreferrer">Запись эфира</a>
           </p>
         </div>
         <div class="figure">

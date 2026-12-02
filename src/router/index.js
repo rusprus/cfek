@@ -19,6 +19,8 @@ import OrganizationsView from '../views/OrganizationsView.vue'
 import ProgramsView from '../views/ProgramsView.vue'
 import ProgramView from '../views/ProgramView.vue'
 import WardsView from '../views/WardsView.vue'
+import WardView from '../views/WardView.vue'
+import PrivacyView from '../views/PrivacyView.vue'
 import EventsView from '../views/EventsView.vue'
 
 export const router = createRouter({
@@ -34,6 +36,8 @@ export const router = createRouter({
     { path: '/programs', component: ProgramsView, meta: { title: 'Проекты — Энергия Доброты' } },
     { path: '/programs/:slug', component: ProgramView, meta: { title: 'Проект — Энергия Доброты' } },
     { path: '/wards', component: WardsView, meta: { title: 'Подопечные — Энергия Доброты' } },
+    { path: '/wards/:slug', component: WardView, meta: { title: 'Подопечный — Энергия Доброты' } },
+    { path: '/privacy', component: PrivacyView, meta: { title: 'Персональные данные — Энергия Доброты' } },
     { path: '/events', component: EventsView, meta: { title: 'События — Энергия Доброты' } },
     { path: '/projects', component: ProjectsView, meta: { title: 'Проекты — Энергия Доброты' } },
     { path: '/projects/:slug', component: ProjectView, meta: { title: 'Проект — Энергия Доброты' } },
@@ -48,7 +52,7 @@ export const router = createRouter({
     { path: '/legal', component: LegalView, meta: { title: 'Публичная оферта — Энергия Доброты' } },
     { path: '/volunteers', component: VolunteersView, meta: { title: 'Донорам и волонтёрам — Энергия Доброты' } },
     { path: '/team', component: TeamView, meta: { title: 'Команда — Энергия Доброты' } },
-    { path: '/press', component: PressView, meta: { title: 'СМИ о нас — Энергия Доброты' } },
+    { path: '/press', component: PressView, meta: { title: 'СМИ — Энергия Доброты' } },
   ],
 })
 

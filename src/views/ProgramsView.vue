@@ -6,12 +6,12 @@ import { programs } from '../data/site'
   <main>
     <header class="page-hero wrap">
       <h1>Наши проекты</h1>
-      <p class="lede">Пять направлений фонда. В каждом можно выбрать именно эту цель пожертвования.</p>
+      <p class="lede">Семь проектов фонда. Если выбрать проект, его название попадёт в назначение платежа.</p>
     </header>
     <section class="section">
       <div class="wrap" style="display: grid; gap: 28px">
         <article v-for="item in programs" :id="item.slug" :key="item.slug" class="split program-row">
-          <div class="figure">
+          <div v-if="item.image" class="figure">
             <img :src="item.image" :alt="item.title" />
           </div>
           <div class="prose">

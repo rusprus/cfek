@@ -15,8 +15,9 @@ onMounted(async () => {
     <header class="page-hero wrap">
       <h1>Новости</h1>
       <p class="lede">
-        Свежие записи сообщества
-        <a class="text-link" :href="fund.vk" target="_blank" rel="noreferrer">vk.com/cfekru</a>.
+        Записи сообщества
+        <a class="text-link" :href="fund.vk" target="_blank" rel="noreferrer">vk.com/cfekru</a>
+        попадают на сайт сами: проверка стены идёт каждый час.
       </p>
     </header>
     <section class="section">

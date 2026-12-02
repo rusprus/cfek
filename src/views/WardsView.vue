@@ -42,8 +42,8 @@ const visible = computed(() => {
             <div class="card-body">
               <h3>{{ item.name }}</h3>
               <p>Подопечный фонда. Пожертвование идёт на проект, а не в отдельный сбор с указанной суммой.</p>
-              <a class="text-link" :href="item.source" target="_blank" rel="noreferrer">История подопечного</a>
-              <RouterLink class="btn" to="/donate?goal=oncology" style="margin-top: 14px">Помочь</RouterLink>
+              <RouterLink class="text-link" :to="`/wards/${item.slug}`">{{ item.paragraphs ? 'История' : 'Карточка' }}</RouterLink>
+              <RouterLink class="btn" to="/donate" style="margin-top: 14px">Помочь</RouterLink>
             </div>
           </article>
         </div>

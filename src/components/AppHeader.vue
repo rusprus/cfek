@@ -1,14 +1,10 @@
 <script setup>
-import { asset, fund } from '../data/site'
+import { useRoute } from 'vue-router'
+import { asset } from '../data/site'
+import { menu, menuActive } from '../data/nav'
 import { openMenu } from '../menu'
 
-const links = [
-  { to: '/about', label: 'О фонде' },
-  { to: '/programs', label: 'Проекты' },
-  { to: '/wards', label: 'Подопечные' },
-  { to: '/events', label: 'События' },
-  { to: '/contacts', label: 'Контакты' },
-]
+const route = useRoute()
 </script>
 
 <template>
@@ -17,13 +13,16 @@ const links = [
       <img :src="asset('media/logo-t.png')" alt="Энергия Доброты — благотворительный фонд" />
     </RouterLink>
     <nav class="main-nav" aria-label="Разделы">
-      <RouterLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
+      <RouterLink
+        v-for="item in menu"
+        :key="item.to"
+        class="nav-link"
+        :class="{ btn: item.button, 'donate-btn': item.button, 'is-active': menuActive(route.path, item) }"
+        :to="item.to"
+      >
+        {{ item.label }}
+      </RouterLink>
     </nav>
-    <div class="socials">
-      <a :href="fund.vk" target="_blank" rel="noreferrer" aria-label="ВКонтакте">VK</a>
-      <a :href="fund.telegram" target="_blank" rel="noreferrer" aria-label="Telegram">TG</a>
-    </div>
-    <RouterLink class="btn donate-btn" to="/donate">Пожертвовать</RouterLink>
     <button class="menu-btn" type="button" aria-label="Меню" @click="openMenu"><span></span></button>
   </header>
 </template>

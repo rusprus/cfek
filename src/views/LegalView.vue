@@ -1,3 +1,10 @@
+<script setup>
+import { asset } from '../data/site'
+
+const offer1 = asset('media/legal/offer-1.jpg')
+const offer2 = asset('media/legal/offer-2.webp')
+</script>
+
 <template>
   <main>
     <header class="page-hero wrap">
@@ -10,17 +17,17 @@
     <section class="section">
       <div class="wrap prose">
         <p>
-          <a class="text-link" href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">
+          <RouterLink class="text-link" to="/privacy">
             Политика в отношении обработки персональных данных
-          </a>
+          </RouterLink>
         </p>
         <p class="offer-pages">
           <img
-            src="https://cfek.ru/wp-content/uploads/2023/10/oferta_fond_page_000.jpg"
+            :src="offer1"
             alt="Публичная оферта о заключении договора пожертвования, страница 1"
           />
           <img
-            src="https://cfek.ru/wp-content/uploads/2023/10/oferta_fond_page_000-1.webp"
+            :src="offer2"
             alt="Публичная оферта о заключении договора пожертвования, страница 2"
           />
         </p>

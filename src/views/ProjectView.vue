@@ -35,7 +35,7 @@ watch(project, (value) => {
           </p>
           <RouterLink class="btn" to="/donate" style="margin-top: 18px">Помочь фонду</RouterLink>
         </div>
-        <div class="figure">
+        <div v-if="project.image" class="figure">
           <img :src="project.image" :alt="project.title" />
         </div>
       </div>
@@ -46,7 +46,7 @@ watch(project, (value) => {
         <div class="card-grid" style="margin-top: 20px">
           <article v-for="item in others" :key="item.slug" class="card">
             <RouterLink :to="`/projects/${item.slug}`">
-              <img :src="item.image" :alt="item.title" />
+              <img v-if="item.image" :src="item.image" :alt="item.title" />
               <div class="card-body"><h3>{{ item.title }}</h3></div>
             </RouterLink>
           </article>

@@ -73,7 +73,7 @@ function submit() {
           <input v-model="form.consent" type="checkbox" required />
           <span>
             Соглашаюсь на обработку данных по
-            <a href="https://cfek.ru/privacy-policy/" target="_blank" rel="noreferrer">политике фонда</a>.
+            <RouterLink to="/privacy">политике фонда</RouterLink>.
           </span>
         </label>
         <button class="btn" type="submit">Отправить заявку</button>

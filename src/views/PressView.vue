@@ -5,7 +5,7 @@ import { fund, press } from '../data/site'
 <template>
   <main>
     <header class="page-hero wrap">
-      <h1>СМИ о нас</h1>
+      <h1>СМИ</h1>
       <p class="lede">
         Материалы, которые фонд собрал на своей странице. Для новой публикации пишите {{ fund.pressName }}:
         <a :href="fund.pressPhoneHref">{{ fund.pressPhone }}</a>, {{ fund.pressEmail }}.
